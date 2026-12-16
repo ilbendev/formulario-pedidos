@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo pedido · Tienda Demo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f7a5a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f7a5a'/%3E%3Ctext x='50' y='66' font-size='52' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--bg:#f6f4f1;--card:#fff;--ink:#1d1b19;--mute:#6f6a64;--line:#e4dfd8;--acc:#1f7a5a;--accd:#16583f;--err:#b3261e;--wa:#25d366}
+  @media (prefers-color-scheme:dark){:root{--bg:#161514;--card:#201f1d;--ink:#f2efea;--mute:#a39d95;--line:#35322e;--acc:#3fae84;--accd:#2f8d69;--err:#ff8a80}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  h1{font-size:22px;margin:4px 0 2px}
+  .sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+  .lang{flex:none;width:auto;font-size:14px;padding:8px 10px;background:var(--card)}
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .sec{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
+  .sec:first-child{margin-top:0}
+  .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  .row.three{grid-template-columns:1fr 1fr 1fr}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+  input,select,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+  textarea{resize:vertical;min-height:60px}
+  input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+  .bad{border-color:var(--err)!important}
+  .hint{font-size:12px;color:var(--err);min-height:16px;margin-top:2px}
+  .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:600 16px system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+  .primary{background:var(--acc);color:#fff}
+  .primary:active{background:var(--accd)}
+  .phone{display:flex;gap:8px;direction:ltr}
+  #pref{flex:none;width:auto;max-width:110px;padding-left:8px;padding-right:8px;background:var(--card)}
+  /* Campos que siempre se escriben de izquierda a derecha, también en árabe */
+  #tel,#cp,#num,#piso,#puerta{direction:ltr}
+  [dir=rtl] #tel,[dir=rtl] #cp,[dir=rtl] #num,[dir=rtl] #piso,[dir=rtl] #puerta{text-align:right}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1 data-i18n="title">Nuevo pedido</h1>
+      <p class="sub" data-i18n="sub">Rellena tus datos y envíanoslos por WhatsApp. Así preparamos tu envío sin errores.</p>
+    </div>
+    <select id="lang" class="lang" aria-label="Idioma / Language / Langue / اللغة">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="sec" data-i18n="secDest">Destinatario</div>
+    <div class="row">
+      <div><label for="nombre" data-i18n="nombre">Nombre *</label><input id="nombre" autocomplete="off" required><div class="hint"></div></div>
+      <div><label for="apellidos" data-i18n="apellidos">Apellidos</label><input id="apellidos" autocomplete="off"><div class="hint"></div></div>
+      <div class="full"><label for="tel" data-i18n="tel">Teléfono *</label><div class="phone"><select id="pref" aria-label="Prefijo">
+          <option value="34" selected>ES +34</option>
+          <option value="212">MA +212</option>
+          <option value="213">DZ +213</option>
+          <option value="216">TN +216</option>
+          <option value="33">FR +33</option>
+          <option value="351">PT +351</option>
+          <option value="39">IT +39</option>
+          <option value="44">GB +44</option>
+          <option value="49">DE +49</option>
+          <option value="32">BE +32</option>
+          <option value="31">NL +31</option>
+          <option value="41">CH +41</option>
+          <option value="376">AD +376</option>
+        </select><input id="tel" inputmode="tel" required></div><div class="hint"></div></div>
+    </div>
+
+    <div class="sec" data-i18n="secDir">Dirección</div>
+    <div class="row">
+      <div class="full"><label for="dir" data-i18n="dir">Calle, número, piso y puerta *</label><input id="dir" autocomplete="off" required><div class="hint"></div></div>
+    </div>
+    <div class="row">
+      <div><label for="cp" data-i18n="cp">Código postal *</label><input id="cp" inputmode="numeric" maxlength="5" required><div class="hint"></div></div>
+      <div><label for="prov" data-i18n="prov">Provincia</label><input id="prov" readonly><div class="hint"></div></div>
+      <div class="full"><label for="pueblo" data-i18n="pueblo">Pueblo / ciudad *</label><input id="pueblo" required><div class="hint"></div></div>
+    </div>
+
+
+    <button class="btn primary" type="submit" data-i18n="enviar">Enviar por WhatsApp</button>
+  </form>
+
+</main>
+
+<script>
+// Versión de demostración: sin número, WhatsApp deja elegir a quién enviar el mensaje.
+// En un negocio real va aquí su número con prefijo, sin + ni espacios.
+const WHATSAPP = '';
+
+// Textos de la página en cada idioma. El mensaje que llega a WhatsApp va SIEMPRE en español.
+const T = {
+  es:{title:'Nuevo pedido',sub:'Rellena tus datos y envíanoslos por WhatsApp. Así preparamos tu envío sin errores.',
+    secDest:'Destinatario',nombre:'Nombre *',apellidos:'Apellidos',tel:'Teléfono *',
+    secDir:'Dirección',dir:'Calle, número, piso y puerta *',
+    cp:'Código postal *',prov:'Provincia',pueblo:'Pueblo / ciudad *',
+    
+    enviar:'Enviar por WhatsApp',
+    eReq:'Obligatorio',eTelX:'Número no válido',eTel:'Teléfono español de 9 cifras',eCp:'Código postal de 5 cifras'},
+  en:{title:'New order',sub:'Fill in your details and send them to us on WhatsApp. This way we prepare your shipment without mistakes.',
+    secDest:'Recipient',nombre:'First name *',apellidos:'Last name',tel:'Phone *',
+    secDir:'Address',dir:'Street, number, floor and door *',
+    cp:'Postal code *',prov:'Province',pueblo:'Town / city *',
+    
+    enviar:'Send on WhatsApp',
+    eReq:'Required',eTelX:'Invalid number',eTel:'Spanish phone number, 9 digits',eCp:'5-digit postal code'},
+  fr:{title:'Nouvelle commande',sub:'Remplissez vos coordonnées et envoyez-les-nous par WhatsApp. Ainsi nous préparons votre envoi sans erreur.',
+    secDest:'Destinataire',nombre:'Prénom *',apellidos:'Nom de famille',tel:'Téléphone *',
+    secDir:'Adresse',dir:'Rue, numéro, étage et porte *',
+    cp:'Code postal *',prov:'Province',pueblo:'Village / ville *',
+    
+    enviar:'Envoyer sur WhatsApp',
+    eReq:'Obligatoire',eTelX:'Numéro non valide',eTel:'Numéro espagnol à 9 chiffres',eCp:'Code postal à 5 chiffres'},
+  ar:{title:'طلب جديد',sub:'املأ بياناتك وأرسلها لنا عبر واتساب. هكذا نجهّز شحنتك بدون أخطاء.',
+    secDest:'المستلم',nombre:'الاسم *',apellidos:'اللقب',tel:'الهاتف *',
+    secDir:'العنوان',dir:'الشارع والرقم والطابق والباب *',
+    cp:'الرمز البريدي *',prov:'المقاطعة',pueblo:'القرية / المدينة *',
+    
+    enviar:'إرسال عبر واتساب',
+    eReq:'مطلوب',eTelX:'رقم غير صالح',eTel:'رقم هاتف إسباني من 9 أرقام',eCp:'رمز بريدي من 5 أرقام'}
+};
+
+const PROV={"01":"Álava","02":"Albacete","03":"Alicante","04":"Almería","05":"Ávila","06":"Badajoz","07":"Baleares","08":"Barcelona","09":"Burgos","10":"Cáceres","11":"Cádiz","12":"Castellón","13":"Ciudad Real","14":"Córdoba","15":"A Coruña","16":"Cuenca","17":"Girona","18":"Granada","19":"Guadalajara","20":"Gipuzkoa","21":"Huelva","22":"Huesca","23":"Jaén","24":"León","25":"Lleida","26":"La Rioja","27":"Lugo","28":"Madrid","29":"Málaga","30":"Murcia","31":"Navarra","32":"Ourense","33":"Asturias","34":"Palencia","35":"Las Palmas","36":"Pontevedra","37":"Salamanca","38":"Santa Cruz de Tenerife","39":"Cantabria","40":"Segovia","41":"Sevilla","42":"Soria","43":"Tarragona","44":"Teruel","45":"Toledo","46":"Valencia","47":"Valladolid","48":"Bizkaia","49":"Zamora","50":"Zaragoza","51":"Ceuta","52":"Melilla"};
+const $=id=>document.getElementById(id);
+// Mayúscula inicial en cada palabra, dejando en minúscula "de", "del", "y" y "de la/las/los".
+const cap=s=>s.trim().replace(/\s+/g,' ').toLowerCase()
+  .replace(/(^|[\s\-'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())
+  .replace(/ (De La|De Las|De Los|De|Del|Y)(?= )/g,m=>m.toLowerCase());
+// Los signos º ª ° se cambian por un espacio: "3ºB" queda "3 B".
+const clean=s=>s.replace(/[ºª°]/g,' ').trim().replace(/\s+/g,' ');
+
+// Convierte cifras árabes (٠-٩ y ۰-۹) a cifras normales, por si el móvil escribe así.
+const digits=s=>s.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+
+let lang='es';
+const tr=k=>(T[lang]&&T[lang][k])||T.es[k];
+
+// Idioma: el que eligió antes el cliente; si no, el del móvil; si no, español.
+function detect(){
+  try{const s=localStorage.getItem('demo_lang');if(s&&T[s])return s;}catch(_){}
+  const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'es'];
+  for(const l of list){const c=String(l).toLowerCase().slice(0,2);if(T[c])return c;}
+  return 'es';
+}
+
+function applyLang(l,save){
+  lang=T[l]?l:'es';
+  if(save){try{localStorage.setItem('demo_lang',lang);}catch(_){}}
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+  document.title=tr('title')+' · Tienda Demo';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n);});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=tr(el.dataset.ph);});
+  $('lang').value=lang;
+  // Quitar avisos de error (estaban en el idioma anterior)
+  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  document.querySelectorAll('.hint').forEach(h=>h.textContent='');
+}
+
+function hint(id,txt){const el=$(id);el.classList.toggle('bad',!!txt);(el.closest('.phone')||el).parentElement.querySelector('.hint').textContent=txt||'';}
+
+$('lang').addEventListener('change',e=>applyLang(e.target.value,true));
+
+$('cp').addEventListener('input',e=>{e.target.value=digits(e.target.value).replace(/\D/g,'').slice(0,5);const p=PROV[e.target.value.slice(0,2)];$('prov').value=(e.target.value.length>=2&&p)?p:'';});
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  const req=['nombre','dir','pueblo'];
+  req.forEach(id=>{const v=$(id).value.trim();hint(id,v?'':tr('eReq'));if(!v)ok=false;});
+  const pref=$('pref').value;
+  let tel=digits($('tel').value).replace(/\D/g,'');
+  if(pref==='34'){
+    if(tel.length===11&&tel.startsWith('34'))tel=tel.slice(2);
+    if(!/^[6-9]\d{8}$/.test(tel)){hint('tel',tr('eTel'));ok=false}else hint('tel','');
+  }else{
+    tel=tel.replace(/^0+/,'');
+    if(tel.startsWith(pref)&&tel.length>pref.length+6)tel=tel.slice(pref.length);
+    if(!/^\d{6,12}$/.test(tel)){hint('tel',tr('eTelX'));ok=false}else hint('tel','');
+  }
+  const cp=digits($('cp').value);
+  if(!/^\d{5}$/.test(cp)||!PROV[cp.slice(0,2)]){hint('cp',tr('eCp'));ok=false}else hint('cp','');
+  if(!ok){document.querySelector('.bad')?.focus();return;}
+
+  const nombre=[cap($('nombre').value),cap($('apellidos').value)].filter(Boolean).join(' ');
+  // El mensaje va siempre en español para que el negocio lo lea igual.
+  const lines=[
+    'Nombre: '+nombre,
+    'Teléfono: '+(pref==='34'?tel.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4'):'+'+pref+' '+tel),
+    'Dirección: '+cap(clean(digits($('dir').value))),
+  ];
+  lines.push('CP: '+cp,'Pueblo: '+cap($('pueblo').value),'Provincia: '+PROV[cp.slice(0,2)]);
+  const msg=lines.join('\n');
+  window.location.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+});
+
+applyLang(detect(),false);
+</script>
+</body>
+</html>
